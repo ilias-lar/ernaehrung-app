@@ -1,0 +1,31 @@
+{
+  "manifest_version": "0.3",
+  "name": "rohlik",
+  "display_name": "Rohlik (Ernährungs-Dashboard)",
+  "version": "1.0.1",
+  "description": "Sucht Produkte auf rohlik.cz, liest Nährwerte und legt Produkte in deinen Warenkorb. Kann nicht bestellen oder bezahlen.",
+  "author": { "name": "Ilias Laribi" },
+  "server": {
+    "type": "node",
+    "entry_point": "server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server.js"],
+      "env": {
+        "ROHLIK_EMAIL": "${user_config.rohlik_email}",
+        "ROHLIK_PASSWORD": "${user_config.rohlik_password}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "rohlik_search", "description": "Produkte auf rohlik.cz suchen" },
+    { "name": "rohlik_product_details", "description": "Nährwerte und Preis eines Produkts" },
+    { "name": "rohlik_get_cart", "description": "Warenkorb lesen" },
+    { "name": "rohlik_add_to_cart", "description": "Produkte in den Warenkorb legen (bestellt nicht)" }
+  ],
+  "user_config": {
+    "rohlik_email": { "type": "string", "title": "Rohlik E-Mail", "description": "Die E-Mail deines Rohlik-Kontos", "required": true },
+    "rohlik_password": { "type": "string", "title": "Rohlik Passwort", "description": "Wird verschlüsselt gespeichert", "sensitive": true, "required": true }
+  },
+  "compatibility": { "platforms": ["win32", "darwin"], "runtimes": { "node": ">=20.0.0" } }
+}
